@@ -21,6 +21,5 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.oxc": "explicit"
   },
-  "fallow.coverage.capturePath": "coverage/coverage-final.json",
   "fallow.security.enabled": true
 }
