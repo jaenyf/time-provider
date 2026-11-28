@@ -122,7 +122,8 @@ though the names aren't importable. Derive them from the provider type as shown
   the next or last pending timer.
 - **`moveUntil("noTimers", options)`** — moves from timer to timer until none
   is pending, and throws once it has fired the builder's
-  `withMoveUntilTimersLimit()` (1000 by default).
+  `withMoveUntilTimersLimit()` (`DEFAULT_MOVE_UNTIL_TIMERS_LIMIT`, 1000,
+  exported from `@time-provider/core/deterministic`).
 - **`options.as`** — `"flow"` (the default) lets time pass, firing each due
   timer at its own time. `"sleep"` jumps both clocks and fires each overdue
   timer once. `"snap"` moves only the wall clock. Only a snap may go backward;

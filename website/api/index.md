@@ -66,11 +66,17 @@ Chainable off `.for(plugin)`:
 Chainable off `.for(plugin)`, in addition to `.withTimezone(...)` and
 `.use(addon)` above:
 
-| Call              | Returns a builder for…                                                                                     |
-| ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| `.asFixed()`      | fixed clock — then `.withFixedTime(t)`                                                                     |
-| `.asManual()`     | manual clock — then `.withInitialTime(t)`                                                                  |
-| `.asSequential()` | sequential clock — then one or more `.withSequentialTime(t)`, optionally `.withTimePausedFromDepth(depth)` |
+| Call              | Returns a builder for…                                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `.asFixed()`      | fixed clock — then `.withFixedTime(t)`                                                                             |
+| `.asManual()`     | manual clock — then `.withInitialTime(t)`, optionally `.withMoveUntilTimersLimit(n)`                               |
+| `.asSequential()` | sequential clock — then one or more `.withSequentialTime(t, { as })`, optionally `.withTimePausedFromDepth(depth)` |
+
+`.withMoveUntilTimersLimit(n)` caps how many timers `moveUntil("noTimers")`
+may fire before it throws (1000 by default). The optional `{ as }` of
+`.withSequentialTime()` says how the clock reaches that time; without it, a
+backward value is a snap and a forward one a flow. See
+[Moving the Clock](/guide/moving-the-clock).
 
 Each of those, in turn, has its own `.create()` — see
 [Clock Strategies](/guide/clock-strategies).

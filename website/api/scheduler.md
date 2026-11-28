@@ -12,12 +12,9 @@ export interface IDurationSpec {
   days?: number;
 }
 
-type ScheduledHandleKind = 0 | 1 | 2; // SCHEDULED_TIMER_KIND_TIMEOUT | SCHEDULED_TIMER_KIND_INTERVAL | SCHEDULED_TIMER_KIND_RECURRING
+interface IScheduledHandle extends IDisposable, IHasAbortSignal {}
 
-interface IScheduledHandle extends IHasAbortSignal, IDisposable {
-  readonly kind: ScheduledHandleKind;
-}
-export interface ITimerOptions {
+interface ITimerOptions {
   /** External cancellation */
   signal?: AbortSignal;
 }
@@ -55,6 +52,12 @@ deterministic one accepts `0` — firing immediately, since it is already due
 with a delay of `0`.  
 _Note: to clear a timer, call `dispose` on the `IScheduledHandle` returned by the corresponding timer method._
 
+`IScheduledHandle` has the same `dispose()`, `[Symbol.dispose]()`,
+`isDisposed` and `signal` members as the [Time-Provider](/api/time-provider).
+Its `signal` aborts when the timer is cleared, and aborting
+`options.signal` clears it. `IDurationSpec` and `IScheduledHandle` are
+exported from `@time-provider/core`; `ITimerOptions` is not.
+
 **When each callback actually runs depends on the clock strategy backing
 it** — see [Deterministic Timers](/guide/timers) for the full
 breakdown:
@@ -72,10 +75,16 @@ handle.dispose(); // no-op if already fired/cleared
 
 ## Deterministic timers
 
-On a fixed, manual or sequential Time-Provider, `scheduler.timers` also
-reports what is pending:
+On a fixed, manual or sequential Time-Provider, `scheduler` is an
+`IDeterministicScheduler`: `scheduler.timers` also reports what is pending,
+and `scheduler.microtasks` is an [`IDeterministicMicrotasks`](/api/microtasks).
 
 ```ts
+interface IDeterministicScheduler {
+  get timers(): IDeterministicTimers;
+  get microtasks(): IDeterministicMicrotasks;
+}
+
 interface IDeterministicTimers extends ITimers {
   /** Wall time the next timer fires at, or `undefined`. */
   readonly nextDueTime: EpochMilliseconds | undefined;
@@ -86,7 +95,8 @@ interface IDeterministicTimers extends ITimers {
 }
 ```
 
-Animation frames and idle callbacks are left out. See
+Animation frames and idle callbacks are left out. `IDeterministicScheduler`
+and `IDeterministicTimers` are exported from `@time-provider/core/deterministic`. See
 [Moving the Clock](/guide/moving-the-clock#stepping-through-timers).
 
 ## Recurring
