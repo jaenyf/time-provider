@@ -204,6 +204,15 @@ jobs:
 
     steps: *publish-steps
 
+  deploy-website:
+    needs: [publish-core, publish]
+    if: ${{ !cancelled() && github.ref_name == 'main' && !contains(needs.*.result, 'failure') && (needs.publish-core.result == 'success' || needs.publish.result == 'success') }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-website.yml
+
   close-released-issues:
     needs: [resolve-publish-targets, publish-core, publish]
     if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && (needs.publish-core.result == 'success' || needs.publish.result == 'success') }}

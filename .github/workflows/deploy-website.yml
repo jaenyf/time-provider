@@ -1,15 +1,8 @@
 name: Deploy Website
 
+# Called by release-please.yml after a successful publish.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "website/**"
-      - "packages/**"
-      - "bun.lock"
-      - "package.json"
-      - ".node-version"
-      - ".github/workflows/deploy-website.yml"
+  workflow_call:
   workflow_dispatch:
 
 concurrency:
