@@ -29,15 +29,15 @@
 </p>
 
 <div align="center">
- 🌳 Tree-shakable |  
- 📦 Zero runtime dependencies |  
- 🔀 DI-friendly |  
- 🛡️ Type-safe |  
- ⏱️ Deterministic timers |  
- 🕓 Four clock strategies |  
- 🌍 Real timezone support (when applicable) |  
- 🔌 Bring your own date library |  
- 🧩 Modular & Extensible
+   <small>Tree-shakable</small>&nbsp;&nbsp;&nbsp;<b>·</b>&nbsp;&nbsp;
+   <small>Zero runtime dependencies</small>&nbsp;&nbsp;&nbsp;<b>·</b>&nbsp;&nbsp;
+   <small>DI-friendly</small>&nbsp;&nbsp;&nbsp;<b>·</b>&nbsp;&nbsp;
+   <small>Type-safe</small>&nbsp;&nbsp;&nbsp;<b>·</b>&nbsp;&nbsp;
+   <small>Deterministic timers</small>&nbsp;&nbsp;&nbsp;<b>·</b>&nbsp;&nbsp;
+   <small>Four clock strategies</small>&nbsp;&nbsp;&nbsp;<b>·</b>&nbsp;&nbsp;
+   <small>UTC or local time</small>&nbsp;&nbsp;&nbsp;<b>·</b>&nbsp;&nbsp;
+   <small>Date-library agnostic</small>&nbsp;&nbsp;&nbsp;<b>·</b>&nbsp;&nbsp;
+   <small>Modular & extensible</small>
 </div>
 
 ## Solid clock. Own time. Better tests.
