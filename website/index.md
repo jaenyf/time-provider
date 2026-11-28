@@ -12,7 +12,7 @@ hero:
     alt: Time-Provider
   actions:
     - theme: brand
-      text: Get in on NPM
+      text: Get it on NPM
       link: https://www.npmjs.com/package/@time-provider/core
     - theme: brand
       text: Get it on JSR
