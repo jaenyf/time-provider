@@ -66,6 +66,7 @@ export default defineConfig({
         items: [
           { text: "NPM", link: "https://www.npmjs.com/package/@time-provider/core" },
           { text: "JSR", link: "https://jsr.io/@time-provider/core" },
+          { text: "GitHub", link: "https://github.com/jaenyf/time-provider" },
           {
             text: "Changelog",
             link: "https://github.com/jaenyf/time-provider/blob/main/CHANGELOG.md",
