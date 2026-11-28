@@ -15,6 +15,9 @@ hero:
       text: Get in on NPM
       link: https://www.npmjs.com/package/@time-provider/core
     - theme: brand
+      text: Get it on JSR
+      link: https://jsr.io/@time-provider/core
+    - theme: brand
       text: Open Playground
       link: /playground
     - theme: alt
