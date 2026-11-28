@@ -35,6 +35,7 @@
     ]
   },
   "health": {
+    "maxCrap": 6,
     "thresholdOverrides": [
       {
         "files": ["packages/core/src/runtimes/deterministic/DueHeap.ts"],
