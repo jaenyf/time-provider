@@ -159,34 +159,32 @@ jobs:
 
       - run: vp test --coverage
       - run: test -f coverage/lcov.info
+      - run: vp run fallow --ci
 
       - name: Extract maximum CRAP score
         id: crap-score
         run: |
+          # A near-zero threshold reports every function's CRAP; thresholdOverrides still leave theirs out.
+          vp exec fallow health --coverage coverage/coverage-final.json --max-crap 0.01 --complexity --report-only --format json --output-file coverage/crap.json
           MAX_CRAP=$(node -e "
-            const report = require('./reports/crap-report.json');
-            if (!Array.isArray(report.methods) || report.methods.length === 0) {
-              throw new Error('CRAP report methods array is missing or empty');
-            }
-
-            const scores = report.methods.map(method => Number(method.crap));
-            if (scores.some(score => !Number.isFinite(score))) {
-              throw new Error('Invalid CRAP score in report');
-            }
-
+            const scores = require('./coverage/crap.json').findings
+              .filter(finding => finding.crap != null)
+              .map(finding => finding.crap);
+            if (scores.length === 0) throw new Error('fallow reported no CRAP score');
             console.log(Math.max(...scores).toFixed(1));
           ")
 
           COLOR=$(node -e "
             const score = Number(process.argv[1]);
             console.log(
-              score <= 5 ? 'brightgreen' :
+              score <= 6 ? 'brightgreen' :
               score <= 15 ? 'yellow' :
               score <= 30 ? 'orange' :
               'red'
             );
           " "$MAX_CRAP")
 
+          echo "Max CRAP score: $MAX_CRAP"
           echo "score=$MAX_CRAP" >> "$GITHUB_OUTPUT"
           echo "color=$COLOR" >> "$GITHUB_OUTPUT"
 

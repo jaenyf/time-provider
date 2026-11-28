@@ -1,3 +1,5 @@
+// fallow-ignore-file unused-file
+// This file is loaded dynamically by measure-samples.ts
 import fs from "node:fs";
 import path from "node:path";
 
@@ -25,6 +27,7 @@ it = new Proxy(it, {
 
 afterAll(() => {
   const file = process.env.TIMES_OUT!;
+  // fallow-ignore-next-line security-sink -- reviewed: TIMES_OUT is set by measure-samples.ts to its own cache file
   const all = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
   const key = path.basename(expect.getState().testPath, ".test.ts");
   all[key] ??= {};
