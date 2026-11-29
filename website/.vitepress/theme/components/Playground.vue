@@ -13,8 +13,11 @@
       <CronPanel />
       <EtaPanel />
       <IdlePanel />
-      <LogPanel />
     </main>
+
+    <aside class="pg-log-col">
+      <LogPanel />
+    </aside>
   </div>
 </template>
 

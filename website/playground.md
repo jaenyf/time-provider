@@ -5,7 +5,7 @@ aside: false
 sidebar: false
 ---
 
-<div style="max-width:1180px;margin:0 auto;padding:24px 24px 0;">
+<div class="pg-intro">
 
 # Playground
 
