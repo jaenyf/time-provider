@@ -89,6 +89,7 @@ export default defineConfig({
     sidebar: [
       {
         text: "Introduction",
+        collapsed: true,
         items: [
           { text: "What is Time-Provider", link: "/guide/" },
           { text: "Install", link: "/guide/install" },
@@ -98,6 +99,7 @@ export default defineConfig({
       },
       {
         text: "Clock Strategies",
+        collapsed: true,
         items: [
           { text: "Overview", link: "/guide/clock-strategies" },
           { text: "System Clock", link: "/guide/system-clock" },
@@ -109,6 +111,7 @@ export default defineConfig({
       },
       {
         text: "Concepts",
+        collapsed: true,
         items: [
           { text: "Deterministic Scheduler", link: "/guide/timers" },
           { text: "Microtasks", link: "/guide/microtasks" },
@@ -119,6 +122,7 @@ export default defineConfig({
       },
       {
         text: "Dependency Injection",
+        collapsed: true,
         items: [
           { text: "Overview", link: "/dependency-injection/" },
           { text: "With NestJS", link: "/dependency-injection/nestjs" },
@@ -132,6 +136,7 @@ export default defineConfig({
       },
       {
         text: "Other Test Frameworks",
+        collapsed: true,
         items: [
           { text: "Compared to Sinon", link: "/guide/vs-sinon" },
           { text: "Compared to Jest", link: "/guide/vs-jest" },
@@ -139,6 +144,7 @@ export default defineConfig({
       },
       {
         text: "Migration",
+        collapsed: true,
         items: [
           { text: "1. Swap the Globals", link: "/migration/" },
           { text: "2. Use the Time-Provider API", link: "/migration/time-provider-api" },
@@ -147,6 +153,7 @@ export default defineConfig({
       },
       {
         text: "Plugins (Adapters)",
+        collapsed: true,
         items: [
           { text: "Overview", link: "/plugins/" },
           { text: "Native Date", link: "/plugins/native" },
@@ -160,6 +167,7 @@ export default defineConfig({
       },
       {
         text: "Addons (Extensions)",
+        collapsed: true,
         items: [
           { text: "Overview", link: "/addons/" },
           { text: "Animation Frames", link: "/addons/animation-frame" },
@@ -172,6 +180,7 @@ export default defineConfig({
       },
       {
         text: "API Reference",
+        collapsed: true,
         items: [
           { text: "createTimeProvider", link: "/api/" },
           { text: "ITimeProvider", link: "/api/time-provider" },
