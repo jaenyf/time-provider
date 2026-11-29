@@ -42,33 +42,32 @@
 
 ## Solid clock. Own time. Better tests.
 
-Why monkey-patch the global clock to test your code?
-Why rewrite the same time interface to inject it?
+Time-Provider is a plain and [DI-friendly](https://jaenyf.github.io/time-provider/dependency-injection/) object that can be used to improve time-related code testability.
 
-What if that interface doubled as your fake timers?
-What if it were also type-safe and thoroughly tested?
-
-Time-Provider is that interface: ready to use, fully deterministic in tests, and [several times faster](https://github.com/jaenyf/time-provider/blob/main/BENCHMARK.md) than Jest or Sinon fake timers.
+Ready to use, fully deterministic in tests, date-library agnostic and [several times faster](https://github.com/jaenyf/time-provider/blob/main/BENCHMARK.md) than Jest or Sinon fake timers.
 Bring your own [date library](#available-plugins), and extend it with [addons](#available-addons)!
+
+[Compare it to Jest fake timers](https://jaenyf.github.io/time-provider/guide/vs-jest) or [compare it to Sinon fake timers](https://jaenyf.github.io/time-provider/guide/vs-sinon).
+
+_Note: Non-baseline or additional features are available as [addons](#available-addons)._
 
 ## Philosophy
 
-Time is scoped per call site: no global patch, no restore or cleanup step.
-
-[Compare it to Jest fake timers](https://jaenyf.github.io/time-provider/guide/vs-jest) or [Compare it to Sinon fake timers](https://jaenyf.github.io/time-provider/guide/vs-sinon).
-
 Time-Provider makes time an explicit, injectable dependency: a single object exposing a clock, a converter, a scheduler, and timings, swappable per call site.
 
-_Note: Non baseline or additional features are available as [addons](#available-addons)._
+Time is scoped per call site and never leaks into unrelated code, making tests deterministic by design. In a test, time only moves when your test moves it, and only inside the test that moves it. No global patch, no restore or cleanup step.
+
+Your codebase is decoupled from any date library or environment's timers, allowing you to get rid of any global fake-timer libraries.
 
 ## Features
 
 - **Four clock strategies**: system, manual, sequential and fixed - same API for production and tests.
 - **Time flow and wall clock steps**: make time flow, simulate a host sleep or a wall-clock correction. Also step from timer to timer.
 - **Deterministic timers**: driven by the clock strategy and run synchronously.
-- **Bring your own date library**: multiple [date library plugins](#available-plugins) are available. Your code keeps working with the date type it already uses.
+- **Date-library agnostic**: choose between multiple [date library plugins](#available-plugins) or bring your own. Your code keeps working with the date type it already uses.
 - **Timezone support**: backed by the underlying library of your choice.
 - **Tree-shakable**: no deterministic runtimes bundled when not imported.
+- **Extensible**: add features with ready-made [addons](#available-addons), or write your own.
 - **Zero runtime dependencies** in `@time-provider/core`.
 
 ## Install
@@ -223,6 +222,8 @@ interface ITimeProvider<TDate> extends IHasAbortSignal, IDisposable {
 `scheduler` is where everything that schedules a callback to run later sits, timers included.
 
 `timings` holds performance marks and measures. Monotonic time and its origin stay on `clock`.
+
+_Note: **idle callbacks** and **animation-frame requests** are available as [addons](#available-addons) that extend the `scheduler` facet._
 
 ## Learn more
 
