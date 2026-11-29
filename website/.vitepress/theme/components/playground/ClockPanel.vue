@@ -19,7 +19,7 @@
           <div class="pg-label">clock.utcNow()</div>
           <div class="pg-value">{{ utcReadout }}</div>
           <button class="pg-btn" style="margin-top: 8px" :disabled="!timeProvider" @click="readUtc">
-            Read utcNow()
+            Read UTC time
           </button>
         </div>
         <div class="pg-readout-item">
@@ -33,7 +33,7 @@
             :disabled="!timeProvider || !supportsLocalTime"
             @click="readLocal"
           >
-            Read localNow()
+            Read local time
           </button>
         </div>
         <div class="pg-readout-item" v-if="selectedStrategy === 'sequential'">
@@ -73,10 +73,10 @@
           </div>
           <div class="pg-advance-row">
             <button class="pg-btn" :disabled="!timeProvider" @click="moveToNextTimer">
-              moveTo("nextTimer")
+              Next timer
             </button>
             <button class="pg-btn" :disabled="!timeProvider" @click="moveUntilNoTimers">
-              moveUntil("noTimers")
+              Run all timers
             </button>
           </div>
         </div>

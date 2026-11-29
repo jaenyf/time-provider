@@ -24,7 +24,7 @@
             :disabled="!timeProvider"
             @click="readMonotonic"
           >
-            Read monotonicNow()
+            Read monotonic time
           </button>
         </div>
         <div class="pg-readout-item">
@@ -39,7 +39,7 @@
           <input type="text" v-model="markName" placeholder="start" style="width: 110px" />
         </label>
         <button class="pg-btn pg-btn-brand" :disabled="!timeProvider" @click="addMark">
-          timings.mark
+          Add mark
         </button>
       </div>
       <div class="pg-timer-form">
@@ -62,14 +62,14 @@
           </select>
         </label>
         <button class="pg-btn pg-btn-brand" :disabled="!timeProvider" @click="addMeasure">
-          timings.measure
+          Add measure
         </button>
         <button
           class="pg-btn"
           :disabled="!timeProvider || timingEntries.length === 0"
           @click="clearTimings()"
         >
-          timings.clear
+          Clear all
         </button>
       </div>
       <div class="pg-timer-list">

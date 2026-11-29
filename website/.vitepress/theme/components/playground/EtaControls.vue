@@ -6,8 +6,8 @@
         <button class="pg-btn pg-btn-brand" :disabled="!canStartEta" @click="startEtaTracker">
           Start
         </button>
-        <button class="pg-btn" :disabled="!etaTracker" @click="etaDoneAction">done()</button>
-        <button class="pg-btn" :disabled="!etaTracker" @click="etaAbandonAction">abandon()</button>
+        <button class="pg-btn" :disabled="!etaTracker" @click="etaDoneAction">Done</button>
+        <button class="pg-btn" :disabled="!etaTracker" @click="etaAbandonAction">Abandon</button>
       </div>
     </div>
   </div>

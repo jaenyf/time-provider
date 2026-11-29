@@ -4,19 +4,19 @@
       <span>chunk to add</span>
       <input type="number" v-model.number="etaProgressChunk" style="width: 90px" />
     </label>
-    <button class="pg-btn" @click="etaProgress">progress(chunk)</button>
+    <button class="pg-btn" @click="etaProgress">Add progress</button>
     <label class="pg-input-label">
       <span>total completed so far</span>
       <input type="number" v-model.number="etaProgressToValue" style="width: 90px" />
     </label>
-    <button class="pg-btn" @click="etaProgressToAction">progressTo(done)</button>
+    <button class="pg-btn" @click="etaProgressToAction">Set progress</button>
     <button
       class="pg-btn"
       v-if="etaMode === 'stages'"
       :disabled="etaSnapshot?.currentStageIndex >= etaStages.length - 1"
       @click="etaNextStage"
     >
-      nextStage()
+      Next stage
     </button>
   </div>
 </template>
