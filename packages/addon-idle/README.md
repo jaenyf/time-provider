@@ -20,8 +20,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://jaenyf.github.io/time-provider/logo-with-text-dark.svg">
-    <img alt="Time-Provider" src="https://jaenyf.github.io/time-provider/logo-with-text-light.svg" width="285">
+    <source media="(prefers-color-scheme: dark)" srcset="https://jaenyf.github.io/time-provider/logo-with-line-dark.svg">
+    <img alt="Time-Provider" src="https://jaenyf.github.io/time-provider/logo-with-line-light.svg" width="172">
   </picture>
 </p>
 
@@ -62,7 +62,6 @@ const manual = createDeterministicTimeProvider
   .for(deterministicPlugin)
   .use(deterministicAddon)
   .asManual()
-  .withInitialTime(0)
   .create();
 manual.scheduler.idle.request(() => console.log("Idle!"));
 manual.scheduler.idle.drain(); // the idle callback runs here

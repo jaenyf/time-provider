@@ -93,7 +93,7 @@
           />
         </label>
         <button class="pg-btn pg-btn-brand" :disabled="!timeProvider" @click="enqueueMicrotask">
-          microtasks.queue
+          Queue microtask
         </button>
         <button
           class="pg-btn"
@@ -101,7 +101,7 @@
           :disabled="!timeProvider"
           @click="drainMicrotasks"
         >
-          microtasks.drain
+          Drain microtasks
         </button>
       </div>
       <p class="pg-note">

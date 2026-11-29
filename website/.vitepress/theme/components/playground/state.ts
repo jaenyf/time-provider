@@ -263,9 +263,9 @@ function createPlayground() {
     sequential: "sync · in-line",
   };
 
-  const selectedPluginKey = ref("native");
-  const enabledAddons = ref<string[]>([]);
-  const selectedStrategy = ref<Strategy>("manual");
+  const selectedPluginKey = ref("temporal");
+  const enabledAddons = ref<string[]>(["animation-frame", "idle"]);
+  const selectedStrategy = ref<Strategy>("system");
   const timezone = ref("Etc/UTC");
   const useHostTz = ref(false);
   const fixedTime = ref("2026-01-01T00:00:00.000Z");

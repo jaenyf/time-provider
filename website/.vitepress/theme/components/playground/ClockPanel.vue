@@ -19,7 +19,7 @@
           <div class="pg-label">clock.utcNow()</div>
           <div class="pg-value">{{ utcReadout }}</div>
           <button class="pg-btn" style="margin-top: 8px" :disabled="!timeProvider" @click="readUtc">
-            Read utcNow()
+            Read UTC time
           </button>
         </div>
         <div class="pg-readout-item">
@@ -33,14 +33,14 @@
             :disabled="!timeProvider || !supportsLocalTime"
             @click="readLocal"
           >
-            Read localNow()
+            Read local time
           </button>
         </div>
         <div class="pg-readout-item" v-if="selectedStrategy === 'sequential'">
           <div class="pg-label">Remaining instants</div>
           <div class="pg-value">{{ remainingSequential }}</div>
         </div>
-        <div class="pg-readout-item" v-if="selectedStrategy === 'manual'">
+        <div class="pg-readout-item pg-move-item" v-if="selectedStrategy === 'manual'">
           <div class="pg-label">clock.moveBy(...)</div>
           <div class="pg-advance-row">
             <label class="pg-input-label">
@@ -70,13 +70,11 @@
             <button class="pg-btn pg-btn-brand" :disabled="!timeProvider" @click="moveBy">
               Move
             </button>
-          </div>
-          <div class="pg-advance-row">
             <button class="pg-btn" :disabled="!timeProvider" @click="moveToNextTimer">
-              moveTo("nextTimer")
+              Next timer
             </button>
             <button class="pg-btn" :disabled="!timeProvider" @click="moveUntilNoTimers">
-              moveUntil("noTimers")
+              Run all timers
             </button>
           </div>
         </div>
