@@ -70,8 +70,6 @@
             <button class="pg-btn pg-btn-brand" :disabled="!timeProvider" @click="moveBy">
               Move
             </button>
-          </div>
-          <div class="pg-advance-row">
             <button class="pg-btn" :disabled="!timeProvider" @click="moveToNextTimer">
               Next timer
             </button>
