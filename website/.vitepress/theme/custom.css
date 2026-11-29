@@ -328,14 +328,19 @@
 }
 
 .pg-advance-row {
-  display: grid;
-  grid-template-columns: 64px 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: 6px 8px;
   margin-top: 4px;
 }
 
-.pg-advance-row button {
-  grid-column: 2;
+.pg-move-item {
+  grid-column: 1 / -1;
+}
+
+.pg-advance-row input[type="number"] {
+  width: 80px;
 }
 
 .pg-main {

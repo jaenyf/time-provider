@@ -40,7 +40,7 @@
           <div class="pg-label">Remaining instants</div>
           <div class="pg-value">{{ remainingSequential }}</div>
         </div>
-        <div class="pg-readout-item" v-if="selectedStrategy === 'manual'">
+        <div class="pg-readout-item pg-move-item" v-if="selectedStrategy === 'manual'">
           <div class="pg-label">clock.moveBy(...)</div>
           <div class="pg-advance-row">
             <label class="pg-input-label">
