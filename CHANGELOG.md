@@ -4,6 +4,197 @@
 
 <!-- aggregate-changelog:start -->
 
+## 2026-11-29
+
+### @time-provider/addon-animation-frame 0.6.2
+
+### Bug Fixes
+
+* add minimum requirements to package README ([#208](https://github.com/jaenyf/time-provider/issues/208)) ([f060817](https://github.com/jaenyf/time-provider/commit/f060817a7b69bbfcff0d9cd4e709d32d94ae7fb3))
+
+### @time-provider/addon-compat 0.3.4
+
+### Bug Fixes
+
+* add minimum requirements to package README ([#208](https://github.com/jaenyf/time-provider/issues/208)) ([f060817](https://github.com/jaenyf/time-provider/commit/f060817a7b69bbfcff0d9cd4e709d32d94ae7fb3))
+
+### @time-provider/addon-cron 0.6.1
+
+### Bug Fixes
+
+* add minimum requirements to package README ([#208](https://github.com/jaenyf/time-provider/issues/208)) ([f060817](https://github.com/jaenyf/time-provider/commit/f060817a7b69bbfcff0d9cd4e709d32d94ae7fb3))
+
+### @time-provider/addon-eta 0.5.1
+
+### Bug Fixes
+
+* add minimum requirements to package README ([#208](https://github.com/jaenyf/time-provider/issues/208)) ([f060817](https://github.com/jaenyf/time-provider/commit/f060817a7b69bbfcff0d9cd4e709d32d94ae7fb3))
+
+### @time-provider/addon-idle 0.3.2
+
+### Bug Fixes
+
+* add minimum requirements to package README ([#208](https://github.com/jaenyf/time-provider/issues/208)) ([f060817](https://github.com/jaenyf/time-provider/commit/f060817a7b69bbfcff0d9cd4e709d32d94ae7fb3))
+
+### @time-provider/core 4.3.0
+
+### Features
+
+* **core,plugins:** add withTimePausedFromDepth to pause time inside callbacks ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+
+### Bug Fixes
+
+* add minimum requirements to package README ([#208](https://github.com/jaenyf/time-provider/issues/208)) ([f060817](https://github.com/jaenyf/time-provider/commit/f060817a7b69bbfcff0d9cd4e709d32d94ae7fb3))
+* **core:** stop clock reads inside callbacks from catching up timers during a sleep move ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** stop nested timer drains from overflowing the stack ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+
+### Performance Improvements
+
+* **core:** bring back the coalesce default on the due drain ([ee6db6d](https://github.com/jaenyf/time-provider/commit/ee6db6d6345cb33b94a4ad5d4b97d017103f4c1a))
+* **core:** declare DueEntry fields instead of initializing them ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** give the microtasks facade its own queue and drain ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** improvement of core performances and better benchmark logging ([#194](https://github.com/jaenyf/time-provider/issues/194)) ([decd19f](https://github.com/jaenyf/time-provider/commit/decd19f328f1a4fcd715e66a38b0f60ccf25e53f))
+* **core:** sift re-armed entries top-down, popped roots bottom-up ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip non-due children when counting due timers ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip the drain call when nothing is due after scheduling ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+### @time-provider/plugin-dayjs 0.8.0
+
+### Features
+
+* **core,plugins:** add withTimePausedFromDepth to pause time inside callbacks ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+
+### Bug Fixes
+
+* add minimum requirements to package README ([#208](https://github.com/jaenyf/time-provider/issues/208)) ([f060817](https://github.com/jaenyf/time-provider/commit/f060817a7b69bbfcff0d9cd4e709d32d94ae7fb3))
+* **core:** stop clock reads inside callbacks from catching up timers during a sleep move ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** stop nested timer drains from overflowing the stack ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **plugin-dayjs:** use named type imports in public types ([#207](https://github.com/jaenyf/time-provider/issues/207)) ([1856252](https://github.com/jaenyf/time-provider/commit/1856252dcb311db2a6e659ae281a701ebab218d1))
+
+
+### Performance Improvements
+
+* **core:** declare DueEntry fields instead of initializing them ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** give the microtasks facade its own queue and drain ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** sift re-armed entries top-down, popped roots bottom-up ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip non-due children when counting due timers ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip the drain call when nothing is due after scheduling ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+### @time-provider/plugin-luxon 0.9.0
+
+### Features
+
+* **core,plugins:** add withTimePausedFromDepth to pause time inside callbacks ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+
+### Bug Fixes
+
+* add minimum requirements to package README ([#208](https://github.com/jaenyf/time-provider/issues/208)) ([f060817](https://github.com/jaenyf/time-provider/commit/f060817a7b69bbfcff0d9cd4e709d32d94ae7fb3))
+* **core:** stop clock reads inside callbacks from catching up timers during a sleep move ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** stop nested timer drains from overflowing the stack ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+
+### Performance Improvements
+
+* **core:** declare DueEntry fields instead of initializing them ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** give the microtasks facade its own queue and drain ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** sift re-armed entries top-down, popped roots bottom-up ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip non-due children when counting due timers ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip the drain call when nothing is due after scheduling ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+### @time-provider/plugin-moment 0.8.0
+
+### Features
+
+* **core,plugins:** add withTimePausedFromDepth to pause time inside callbacks ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+
+### Bug Fixes
+
+* add minimum requirements to package README ([#208](https://github.com/jaenyf/time-provider/issues/208)) ([f060817](https://github.com/jaenyf/time-provider/commit/f060817a7b69bbfcff0d9cd4e709d32d94ae7fb3))
+* **core:** stop clock reads inside callbacks from catching up timers during a sleep move ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** stop nested timer drains from overflowing the stack ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **plugin-moment, plugin-moment-timezone:** named type imports in public types ([#206](https://github.com/jaenyf/time-provider/issues/206)) ([0538016](https://github.com/jaenyf/time-provider/commit/0538016c739cdec6e292d0cf2541324eeea8a189))
+
+
+### Performance Improvements
+
+* **core:** declare DueEntry fields instead of initializing them ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** give the microtasks facade its own queue and drain ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** sift re-armed entries top-down, popped roots bottom-up ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip non-due children when counting due timers ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip the drain call when nothing is due after scheduling ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+### @time-provider/plugin-moment-timezone 0.7.0
+
+### Features
+
+* **core,plugins:** add withTimePausedFromDepth to pause time inside callbacks ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+
+### Bug Fixes
+
+* add minimum requirements to package README ([#208](https://github.com/jaenyf/time-provider/issues/208)) ([f060817](https://github.com/jaenyf/time-provider/commit/f060817a7b69bbfcff0d9cd4e709d32d94ae7fb3))
+* **core:** stop clock reads inside callbacks from catching up timers during a sleep move ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** stop nested timer drains from overflowing the stack ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **plugin-moment, plugin-moment-timezone:** named type imports in public types ([#206](https://github.com/jaenyf/time-provider/issues/206)) ([0538016](https://github.com/jaenyf/time-provider/commit/0538016c739cdec6e292d0cf2541324eeea8a189))
+
+
+### Performance Improvements
+
+* **core:** declare DueEntry fields instead of initializing them ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** give the microtasks facade its own queue and drain ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** sift re-armed entries top-down, popped roots bottom-up ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip non-due children when counting due timers ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip the drain call when nothing is due after scheduling ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+### @time-provider/plugin-native 0.8.0
+
+### Features
+
+* **core,plugins:** add withTimePausedFromDepth to pause time inside callbacks ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+
+### Bug Fixes
+
+* add minimum requirements to package README ([#208](https://github.com/jaenyf/time-provider/issues/208)) ([f060817](https://github.com/jaenyf/time-provider/commit/f060817a7b69bbfcff0d9cd4e709d32d94ae7fb3))
+* **core:** stop clock reads inside callbacks from catching up timers during a sleep move ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** stop nested timer drains from overflowing the stack ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+
+### Performance Improvements
+
+* **core:** declare DueEntry fields instead of initializing them ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** give the microtasks facade its own queue and drain ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** sift re-armed entries top-down, popped roots bottom-up ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip non-due children when counting due timers ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip the drain call when nothing is due after scheduling ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+### @time-provider/plugin-temporal 0.8.0
+
+### Features
+
+* **core,plugins:** add withTimePausedFromDepth to pause time inside callbacks ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
+
+### Bug Fixes
+
+* **core:** stop clock reads inside callbacks from catching up timers during a sleep move ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** stop nested timer drains from overflowing the stack ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **plugin-temporal:** add minimum requirements and update usage exemple ([#205](https://github.com/jaenyf/time-provider/issues/205)) ([a9f532e](https://github.com/jaenyf/time-provider/commit/a9f532e1e672468fb640278b84d47a597a49ae3e))
+
+
+### Performance Improvements
+
+* **core:** declare DueEntry fields instead of initializing them ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** give the microtasks facade its own queue and drain ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** sift re-armed entries top-down, popped roots bottom-up ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip non-due children when counting due timers ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+* **core:** skip the drain call when nothing is due after scheduling ([e4a8ac5](https://github.com/jaenyf/time-provider/commit/e4a8ac5f4e62df098f67d6f4f68203222613cea9))
+
 ## 2026-11-16
 
 ### @time-provider/addon-cron 0.6.0
