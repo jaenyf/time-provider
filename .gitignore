@@ -38,3 +38,8 @@ test-report.junit.xml
 **/coverage/*
 
 reports/*
+
+# Codecov uploader binary and its checksums, downloaded into the workspace by CI
+/codecov
+/codecov.SHA256SUM
+/codecov.SHA256SUM.sig

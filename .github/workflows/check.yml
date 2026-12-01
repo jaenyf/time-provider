@@ -161,6 +161,52 @@ jobs:
       - run: test -f coverage/lcov.info
       - run: vp run fallow --ci
 
+      - name: Restore mutation results
+        if: env.RUN_MUTATION == 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .fallow/mutation/results.json
+            .fallow/mutation/dry-runs.json
+          key: fallow-mutation-${{ github.sha }}
+          restore-keys: fallow-mutation-
+
+      # Before any upload or bench step: fallow refuses a worktree with untracked files.
+      - if: env.RUN_MUTATION == 'true'
+        run: vp run mutation
+
+      # Only main writes the mutation cache: a pull_request cache is scoped to its merge ref,
+      # so nothing else could read it. Caches are immutable, hence one key per commit.
+      - name: Save mutation results
+        if: ${{ !cancelled() && env.RUN_MUTATION == 'true' && github.ref == 'refs/heads/main' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .fallow/mutation/results.json
+            .fallow/mutation/dry-runs.json
+          key: fallow-mutation-${{ github.sha }}
+
+      - name: Extract mutation score
+        id: extract-mutation-score
+        if: env.RUN_MUTATION == 'true'
+        run: |
+          node -e '
+            const score = 100 * JSON.parse(require("fs").readFileSync("reports/mutation/fallow.json", "utf8")).summary.score;
+            console.log(`score=${score.toFixed(2)}`);
+            console.log(`color=${score >= 80 ? "brightgreen" : score >= 60 ? "yellow" : "red"}`);
+          ' >> "$GITHUB_OUTPUT"
+
+      - name: Update mutation score badge
+        if: env.RUN_MUTATION == 'true' && github.ref == 'refs/heads/main'
+        uses: schneegans/dynamic-badges-action@28b0fa8bdeb46170ac397105ece0c1fe58f68910 # v1.9.0
+        with:
+          auth: ${{ secrets.GIST_TESTS_COUNTER_SECRET }}
+          gistID: 5c996e614c598efb1231d96c28444493
+          filename: time-provider-mutation-score-badge.json
+          label: mutation score
+          message: ${{ steps.extract-mutation-score.outputs.score }}%
+          color: ${{ steps.extract-mutation-score.outputs.color }}
+
       - name: Extract maximum CRAP score
         id: crap-score
         run: |
@@ -257,50 +303,3 @@ jobs:
         with:
           path: ${{ runner.temp }}/time-provider-baseline-${{ steps.baseline.outputs.sha }}
           key: bench-dist-${{ steps.baseline.outputs.sha }}-${{ hashFiles('tools/benchmark/bench/gate.ts', 'tools/benchmark/bench/shared/adapters/kit.ts') }}
-
-      - name: Restore mutation results
-        if: env.RUN_MUTATION == 'true'
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            .fallow/mutation/results.json
-            .fallow/mutation/dry-runs.json
-          key: fallow-mutation-${{ github.sha }}
-          restore-keys: fallow-mutation-
-
-      # fallow refuses a dirty worktree, and a file an earlier step leaves untracked would
-      # count as one.
-      - if: env.RUN_MUTATION == 'true'
-        run: vp run mutation --allow-dirty
-
-      # Only main writes the mutation cache: a pull_request cache is scoped to its merge ref,
-      # so nothing else could read it. Caches are immutable, hence one key per commit.
-      - name: Save mutation results
-        if: ${{ !cancelled() && env.RUN_MUTATION == 'true' && github.ref == 'refs/heads/main' }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            .fallow/mutation/results.json
-            .fallow/mutation/dry-runs.json
-          key: fallow-mutation-${{ github.sha }}
-
-      - name: Extract mutation score
-        id: extract-mutation-score
-        if: env.RUN_MUTATION == 'true'
-        run: |
-          node -e '
-            const score = 100 * JSON.parse(require("fs").readFileSync("reports/mutation/fallow.json", "utf8")).summary.score;
-            console.log(`score=${score.toFixed(2)}`);
-            console.log(`color=${score >= 80 ? "brightgreen" : score >= 60 ? "yellow" : "red"}`);
-          ' >> "$GITHUB_OUTPUT"
-
-      - name: Update mutation score badge
-        if: env.RUN_MUTATION == 'true' && github.ref == 'refs/heads/main'
-        uses: schneegans/dynamic-badges-action@28b0fa8bdeb46170ac397105ece0c1fe58f68910 # v1.9.0
-        with:
-          auth: ${{ secrets.GIST_TESTS_COUNTER_SECRET }}
-          gistID: 5c996e614c598efb1231d96c28444493
-          filename: time-provider-mutation-score-badge.json
-          label: mutation score
-          message: ${{ steps.extract-mutation-score.outputs.score }}%
-          color: ${{ steps.extract-mutation-score.outputs.color }}
