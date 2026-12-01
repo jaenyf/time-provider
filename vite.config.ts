@@ -25,6 +25,11 @@ export default defineConfig({
         command: "vp check && vp run -r check",
         cache: { input: [{ auto: true }, "!coverage/**"] },
       },
+      mutation: {
+        command:
+          "fallow mutation packages/core/src packages/addon-animation-frame/src packages/addon-compat/src packages/addon-cron/src packages/addon-eta/src packages/addon-idle/src packages/plugin-dayjs/src packages/plugin-luxon/src packages/plugin-moment/src packages/plugin-moment-timezone/src packages/plugin-native/src packages/plugin-temporal/src --format json -o reports/mutation/fallow.json",
+        cache: false,
+      },
     },
   },
   resolve: {

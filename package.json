@@ -14,7 +14,6 @@
     "build": "vp run -r build",
     "clean": "rimraf -g node_modules packages/**/dist/** packages/**/node_modules/** coverage/* reports/mutation",
     "test": "vp test",
-    "mutation": "fallow mutation packages/core/src packages/addon-animation-frame/src packages/addon-compat/src packages/addon-cron/src packages/addon-eta/src packages/addon-idle/src packages/plugin-dayjs/src packages/plugin-luxon/src packages/plugin-moment/src packages/plugin-moment-timezone/src packages/plugin-native/src packages/plugin-temporal/src --format json -o reports/mutation/fallow.json",
     "fallow": "fallow --coverage coverage/coverage-final.json",
     "verify-packages": "node scripts/verify-packages.ts"
   },
