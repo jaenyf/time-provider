@@ -931,6 +931,10 @@ export function testSequentialRuntime<TDate>(
         expect(readInCallback(1)).toBe(t0 + 5);
       });
 
+      test("with 2, a read in a callback consumes the next time", () => {
+        expect(readInCallback(2)).toBe(t0 + 20);
+      });
+
       test.each([0, -1, 1.5, Number.NaN, -Infinity])(
         "withTimePausedFromDepth(%s) throws",
         (depth) => {

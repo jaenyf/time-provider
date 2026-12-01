@@ -127,6 +127,10 @@ describe("CronScheduler", () => {
   });
 
   describe("dispose", () => {
+    test("a new instance is not disposed", () => {
+      using sut = new CronScheduler();
+      expect(sut.isDisposed).toBe(false);
+    });
     test("explicit dispose call disposes instance", () => {
       const sut = new CronScheduler();
       sut.applyToRuntime(

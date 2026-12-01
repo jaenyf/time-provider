@@ -118,6 +118,10 @@ describe("SystemAnimationFrameScheduler", () => {
     });
 
     describe("dispose", () => {
+      test("a new instance is not disposed", () => {
+        using sut = new SystemAnimationFrameScheduler();
+        expect(sut.isDisposed).toBe(false);
+      });
       test("explicit dispose call disposes instance", () => {
         const sut = new SystemAnimationFrameScheduler();
         sut.dispose();

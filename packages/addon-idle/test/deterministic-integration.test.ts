@@ -38,6 +38,14 @@ function createIdleRuntime(): RealManualRuntime & WithDeterministicIdleApi {
 }
 
 describe("idleAddon (deterministic, real due-heap engine)", () => {
+  test("a request without a timeout doesn't run by itself, even days later", () => {
+    const runtime = createIdleRuntime();
+    let called = false;
+    runtime.scheduler.idle.request(() => (called = true));
+    runtime.moveBy({ days: 365 });
+    expect(called).toBe(false);
+  });
+
   test("a drained request receives a deadline that did not time out", () => {
     const runtime = createIdleRuntime();
     const deadlines: IIdleDeadline[] = [];

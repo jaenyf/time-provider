@@ -92,6 +92,10 @@ describe("EtaScheduler", () => {
   });
 
   describe("dispose", () => {
+    test("a new instance is not disposed", () => {
+      using sut = new EtaScheduler();
+      expect(sut.isDisposed).toBe(false);
+    });
     test("explicit dispose call disposes instance", () => {
       const runtime = fakeRuntime(() => asEpochMilliseconds());
       const sut = new EtaScheduler();
