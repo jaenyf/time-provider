@@ -191,7 +191,10 @@ jobs:
         if: env.RUN_MUTATION == 'true'
         run: |
           node -e '
-            const score = 100 * JSON.parse(require("fs").readFileSync("reports/mutation/fallow.json", "utf8")).summary.score;
+            const r = JSON.parse(require("fs").readFileSync("reports/mutation/fallow.json", "utf8"));
+            const score = 100 * r.summary.score;
+            console.error(`Mutation score: ${score.toFixed(2)}%`);
+            console.error(`Cache: ${JSON.stringify(r.cache)}`);
             console.log(`score=${score.toFixed(2)}`);
             console.log(`color=${score >= 80 ? "brightgreen" : score >= 60 ? "yellow" : "red"}`);
           ' >> "$GITHUB_OUTPUT"
