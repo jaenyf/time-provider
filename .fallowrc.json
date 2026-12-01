@@ -72,10 +72,6 @@
       }
     ]
   },
-  "ignoreDependencies": [
-    // imported by the Stryker patch (patches/), until Stryker fixes it upstream
-    "jsonc-parser"
-  ],
   "ignoreDependencyOverrides": [
     // force correct audited version of vite for vitepress
     { "package": "vitepress>vite", "source": "package.json" }

@@ -88,10 +88,10 @@ jobs:
   dependency-review:
     # Fails a pull request that pulls in a dependency with a known advisory.
     # Deliberately scoped to the diff: the tree already carries advisories in build
-    # tooling (vite and esbuild through vite-plus and vitepress, qs through Stryker),
-    # none of which reach a published package, so gating on the whole tree would mean
-    # a permanently red check or an ignore list to maintain. The audit step below
-    # keeps those visible without blocking.
+    # tooling (vite and esbuild through vite-plus and vitepress), none of which reach a
+    # published package, so gating on the whole tree would mean a permanently red check
+    # or an ignore list to maintain. The audit step below keeps those visible without
+    # blocking.
     needs: commitlint
     # Nothing about a PR title edit can change a dependency.
     if: github.event_name == 'pull_request' && github.event.action != 'edited'
@@ -122,7 +122,7 @@ jobs:
       pull-requests: read
     env:
       # A push to a branch with an open PR also runs as pull_request - mutate once, not twice.
-      RUN_STRYKER: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
+      RUN_MUTATION: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -258,43 +258,44 @@ jobs:
           path: ${{ runner.temp }}/time-provider-baseline-${{ steps.baseline.outputs.sha }}
           key: bench-dist-${{ steps.baseline.outputs.sha }}-${{ hashFiles('tools/benchmark/bench/gate.ts', 'tools/benchmark/bench/shared/adapters/kit.ts') }}
 
-      - name: Restore Stryker incremental results
-        if: env.RUN_STRYKER == 'true'
+      - name: Restore mutation results
+        if: env.RUN_MUTATION == 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: reports/stryker-incremental.json
-          key: stryker-incremental-${{ github.sha }}
-          restore-keys: stryker-incremental-
+          path: |
+            .fallow/mutation/results.json
+            .fallow/mutation/dry-runs.json
+          key: fallow-mutation-${{ github.sha }}
+          restore-keys: fallow-mutation-
 
-      - if: env.RUN_STRYKER == 'true'
-        run: vp run stryker
+      # fallow refuses a dirty worktree, and a file an earlier step leaves untracked would
+      # count as one.
+      - if: env.RUN_MUTATION == 'true'
+        run: vp run mutation --allow-dirty
 
-      # Only main writes the incremental cache: a pull_request cache is scoped to its merge ref,
+      # Only main writes the mutation cache: a pull_request cache is scoped to its merge ref,
       # so nothing else could read it. Caches are immutable, hence one key per commit.
-      - name: Save Stryker incremental results
-        if: ${{ !cancelled() && env.RUN_STRYKER == 'true' && github.ref == 'refs/heads/main' }}
+      - name: Save mutation results
+        if: ${{ !cancelled() && env.RUN_MUTATION == 'true' && github.ref == 'refs/heads/main' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: reports/stryker-incremental.json
-          key: stryker-incremental-${{ github.sha }}
+          path: |
+            .fallow/mutation/results.json
+            .fallow/mutation/dry-runs.json
+          key: fallow-mutation-${{ github.sha }}
 
       - name: Extract mutation score
         id: extract-mutation-score
-        if: env.RUN_STRYKER == 'true'
+        if: env.RUN_MUTATION == 'true'
         run: |
           node -e '
-            const { files } = JSON.parse(require("fs").readFileSync("reports/mutation/mutation.json", "utf8"));
-            const count = {};
-            for (const { mutants } of Object.values(files))
-              for (const { status } of mutants) count[status] = (count[status] ?? 0) + 1;
-            const detected = (count.Killed ?? 0) + (count.Timeout ?? 0);
-            const score = (100 * detected) / (detected + (count.Survived ?? 0) + (count.NoCoverage ?? 0));
+            const score = 100 * JSON.parse(require("fs").readFileSync("reports/mutation/fallow.json", "utf8")).summary.score;
             console.log(`score=${score.toFixed(2)}`);
             console.log(`color=${score >= 80 ? "brightgreen" : score >= 60 ? "yellow" : "red"}`);
           ' >> "$GITHUB_OUTPUT"
 
       - name: Update mutation score badge
-        if: env.RUN_STRYKER == 'true' && github.ref == 'refs/heads/main'
+        if: env.RUN_MUTATION == 'true' && github.ref == 'refs/heads/main'
         uses: schneegans/dynamic-badges-action@28b0fa8bdeb46170ac397105ece0c1fe58f68910 # v1.9.0
         with:
           auth: ${{ secrets.GIST_TESTS_COUNTER_SECRET }}

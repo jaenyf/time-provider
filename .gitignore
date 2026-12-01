@@ -37,6 +37,4 @@ test-report.junit.xml
 # code coverage files
 **/coverage/*
 
-# stryker temp files
-.stryker-tmp
 reports/*
