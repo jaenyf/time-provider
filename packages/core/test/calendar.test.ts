@@ -2,10 +2,6 @@ import { describe, expect, test } from "vite-plus/test";
 import { CalendarSchemeFieldsHelper } from "../src/calendar/calendar-fields-helper.ts";
 import { DefaultCalendarScheme } from "../src/calendar/default-calendar-scheme.ts";
 import type { CalendarSchemeFields, ITimeConverter } from "../src/types/types.ts";
-import {
-  DEFAULT_CALENDAR_SCHEME_MONTH_NAMES,
-  DEFAULT_CALENDAR_SCHEME_WEEKDAY_NAMES,
-} from "../src/calendar/default-calendar-scheme-names.ts";
 import { IntlFormatterCache } from "../src/calendar/intl-formatter-cache.ts";
 import { toInstant } from "../src/helpers/branded-types.ts";
 
@@ -76,11 +72,21 @@ describe("DefaultCalendarScheme", () => {
   });
 
   test("exposes the Gregorian month/weekday names in calendar order", () => {
-    expect(sut.monthNames).toEqual(DEFAULT_CALENDAR_SCHEME_MONTH_NAMES);
-    expect(sut.weekdayNames).toEqual(DEFAULT_CALENDAR_SCHEME_WEEKDAY_NAMES);
-    // index 0 names the first month / first weekday, which is what consumers rely on.
-    expect(sut.monthNames[0]).toBe("JAN");
-    expect(sut.weekdayNames[0]).toBe("SUN");
+    expect(sut.monthNames).toEqual([
+      "JAN",
+      "FEB",
+      "MAR",
+      "APR",
+      "MAY",
+      "JUN",
+      "JUL",
+      "AUG",
+      "SEP",
+      "OCT",
+      "NOV",
+      "DEC",
+    ]);
+    expect(sut.weekdayNames).toEqual(["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]);
   });
 
   test("round-trips a timestamp through decompose/compose", () => {

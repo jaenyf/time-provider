@@ -53,10 +53,9 @@ That is why the two dependency checks in CI are deliberately asymmetric:
 - `dependency-review` **blocks** a pull request that introduces a vulnerable
   dependency, so the tree does not get worse.
 - `bun audit` over the whole tree is **report-only**. Its findings are in build and
-  test tooling (`vite` and `esbuild` through `vite-plus` and `vitepress`, `qs` through
-  Stryker), which no published package pulls in. Gating on them would mean a
-  permanently red check or an ignore list to maintain, so they are accepted and left
-  visible instead.
+  test tooling (`vite` and `esbuild` through `vite-plus` and `vitepress`), which no
+  published package pulls in. Gating on them would mean a permanently red check or an
+  ignore list to maintain, so they are accepted and left visible instead.
 
 Packages are published from CI with npm provenance, so each published version carries
 a signed attestation tying it to the commit and workflow that built it. You can check it

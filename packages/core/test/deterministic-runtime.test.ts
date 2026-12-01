@@ -210,6 +210,32 @@ describe("BaseManualRuntime scheduling (heap internals)", () => {
     expect(fired).toBe(0);
   });
 
+  test("nextDueTime skips a cleared timer still in the heap", () => {
+    const sut = new FakeManualRuntime(0);
+    const once = (ms: number) => sut.scheduler.timers.once({ milliseconds: ms }, () => {});
+    const first = once(10);
+    once(20);
+    once(30);
+    first.dispose();
+    expect(sut.scheduler.timers.nextDueTime).toBe(20);
+  });
+
+  test("lastDueTime skips a cleared timer still in the heap", () => {
+    const sut = new FakeManualRuntime(0);
+    const once = (ms: number) => sut.scheduler.timers.once({ milliseconds: ms }, () => {});
+    once(10);
+    once(20);
+    once(30).dispose();
+    expect(sut.scheduler.timers.lastDueTime).toBe(20);
+  });
+
+  test("pendingCount drops when a timer below the heap root is cleared", () => {
+    const sut = new FakeManualRuntime(0);
+    sut.scheduler.timers.once({ milliseconds: 10 }, () => {});
+    sut.scheduler.timers.once({ milliseconds: 20 }, () => {}).dispose();
+    expect(sut.scheduler.timers.pendingCount).toBe(1);
+  });
+
   test("pendingCount is unchanged when a tagged timer fires", () => {
     const sut = new FakeManualRuntime(0);
     sut.specific("tag", ScheduledHandleKind.timeout, { milliseconds: 10 }, () => {});
@@ -429,6 +455,17 @@ describe("BaseManualRuntime drainDue exception handling", () => {
 
       expect(() => sut.advance({ milliseconds: 10 })).toThrow(error);
       expect(log).toEqual(["microtask"]);
+    });
+
+    test("a microtask queued before a move runs before the move's first timer", () => {
+      const sut = new FakeManualRuntime(0);
+      const log: string[] = [];
+      sut.scheduler.timers.once({ milliseconds: 10 }, () => log.push("timer"));
+      sut.scheduler.microtasks.queue(() => log.push("microtask"));
+
+      sut.moveBy({ milliseconds: 10 });
+
+      expect(log).toEqual(["microtask", "timer"]);
     });
 
     test("a microtask that schedules a timer doesn't re-run itself (checkpoint reentrancy)", () => {

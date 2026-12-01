@@ -60,6 +60,12 @@ describe("BaseSystemRuntime", () => {
       expect(spy).toHaveBeenCalledWith(expect.any(Function), 42);
     });
 
+    test("leaves its handle disposed once the callback ran", () => {
+      const handle = sut.once({ milliseconds: 10 }, () => {});
+      vi.advanceTimersByTime(10);
+      expect(handle.isDisposed).toBe(true);
+    });
+
     test("arms a delay past the native limit in chunks rather than letting the clock clamp it", () => {
       const spy = vi.spyOn(globalThis, "setTimeout");
       let called = false;

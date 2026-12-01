@@ -37,6 +37,9 @@ test-report.junit.xml
 # code coverage files
 **/coverage/*
 
-# stryker temp files
-.stryker-tmp
 reports/*
+
+# Codecov uploader binary and its checksums, downloaded into the workspace by CI
+/codecov
+/codecov.SHA256SUM
+/codecov.SHA256SUM.sig
