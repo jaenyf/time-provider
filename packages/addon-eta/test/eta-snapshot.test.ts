@@ -198,10 +198,14 @@ describe("EtaProgressSnapshot", () => {
       100,
       estimator,
     );
-    void sut.eta;
-    void sut.remainingMilliseconds;
-    void sut.rate;
-    void sut.rate;
+    const eta = sut.eta;
+    const remainingMilliseconds = sut.remainingMilliseconds;
+    let rate;
+    rate = sut.rate;
+    rate = sut.rate;
+    expect(eta).not.toBe(undefined);
+    expect(remainingMilliseconds).not.toBe(undefined);
+    expect(rate).not.toBe(undefined);
     expect(estimateRate).toHaveBeenCalledTimes(1);
   });
 
@@ -217,8 +221,10 @@ describe("EtaProgressSnapshot", () => {
       100,
       estimator,
     );
-    void sut.rate;
-    void sut.rate;
+    let rate;
+    rate = sut.rate;
+    rate = sut.rate;
+    expect(rate).toBe(undefined);
     expect(estimateRate).toHaveBeenCalledTimes(1);
   });
 });

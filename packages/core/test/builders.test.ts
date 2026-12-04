@@ -246,9 +246,11 @@ describe("SystemPluggedRuntimeBuilder", () => {
         .use(fakeAddonBuilder().factory)
         .create();
       // @ts-expect-error - .runtime is addon-only; it must not be part of the composed type.
-      void provider.runtime;
+      const runtime = provider.runtime;
       // @ts-expect-error - .applyToRuntime is addon-only; it must not be part of the composed type.
-      void provider.applyToRuntime;
+      const applyToRuntime = provider.applyToRuntime;
+      expect(runtime).toBe(undefined);
+      expect(applyToRuntime).toBe(undefined);
     });
   });
 });
@@ -373,9 +375,11 @@ describe("DeterministicPluggedRuntimeBuilder", () => {
         .use(fakeAddonBuilder().factory);
       const provider = create(builder);
       // @ts-expect-error - .runtime is addon-only; it must not be part of the composed type.
-      void provider.runtime;
+      const runtime = provider.runtime;
       // @ts-expect-error - .applyToRuntime is addon-only; it must not be part of the composed type.
-      void provider.applyToRuntime;
+      const applyToRuntime = provider.applyToRuntime;
+      expect(runtime).toBe(undefined);
+      expect(applyToRuntime).toBe(undefined);
     });
   });
 });

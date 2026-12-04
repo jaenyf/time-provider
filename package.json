@@ -21,7 +21,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@types/node": "26.6.11",
-    "@vitest/coverage-v8": "5.1.1",
+    "@vitest/coverage-v8": "5.1.2",
     "fallow": "^3.52.0",
     "rimraf": "^6.1.4",
     "typescript": "^7.0.2",
@@ -41,8 +41,8 @@
   },
   "packageManager": "bun@1.4.4",
   "catalog": {
-    "vite-plus": "~1.8.0",
-    "vitest": "~5.1.0"
+    "vite-plus": "~1.9.0",
+    "vitest": "~5.1.2"
   },
   "validate-branch-name": {
     "pattern": "^(main)$|^(ai|bugfix|chore|ci|dependabot|docs|feat|feature|fix|hotfix|perf|release|refactor|test)/.+$|^release-please--branches--.+$",
